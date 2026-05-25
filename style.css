@@ -397,6 +397,23 @@ pre code {
 .file-item { padding: 3px 0; font-family: 'Consolas', monospace; }
 .file-item.folder { color: var(--blue); font-weight: 600; }
 
+/* ===== EXPLAIN BOX ===== */
+.explain-box {
+  background: #fff8e1;
+  border-left: 4px solid #f59e0b;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: .9rem;
+  color: #78350f;
+}
+
+.explain-box.green {
+  background: var(--green-xl);
+  border-left-color: var(--green);
+  color: var(--green);
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 600px) {
   .header-inner { padding: 20px 20px 14px; }
