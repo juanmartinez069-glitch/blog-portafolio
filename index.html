@@ -360,62 +360,101 @@
       <div class="card-tag">Proyecto Android Studio</div>
       <h2>Ferretería Rodamientos y Fierros – Aplicación Android con SQLite</h2>
       <p class="card-date">com.ferreteria.rodamientosyfierros · Java · SQLiteOpenHelper</p>
+
       <p>
-        La aplicación implementa una base de datos SQLite normalizada en 3FN con cuatro módulos:
-        <strong>Clientes</strong>, <strong>Productos</strong>, <strong>Pedidos</strong> y <strong>Facturas</strong>.
-        Cada módulo permite insertar, actualizar, eliminar y consultar registros directamente desde el dispositivo móvil.
+        Como parte de la Unidad 3, desarrollé una aplicación Android en Java para la
+        <strong>Ferretería Rodamientos y Fierros</strong>. El objetivo fue llevar a la práctica
+        todo lo aprendido sobre bases de datos relacionales: diseñar las tablas en 3FN, implementarlas
+        en SQLite y conectarlas a una interfaz visual que permita al usuario gestionar la información
+        desde el celular sin necesidad de internet.
       </p>
 
-      <h3>Estructura del proyecto</h3>
+      <p>
+        La aplicación tiene <strong>cuatro módulos</strong> (Clientes, Productos, Pedidos y Facturas),
+        cada uno con operaciones CRUD completas: crear, leer, actualizar y eliminar registros.
+        Todo el manejo de la base de datos está centralizado en una sola clase llamada
+        <code>DatabaseHelper</code>, lo que facilita el mantenimiento y evita duplicar código.
+      </p>
+
+      <h3>¿Cómo está organizado el proyecto?</h3>
+      <p>
+        Android Studio organiza el proyecto en carpetas bien definidas. El código Java va en
+        <code>src/main/java/</code> y los archivos de diseño visual (XML) van en
+        <code>src/main/res/layout/</code>. Esta separación entre lógica y diseño es una buena
+        práctica que facilita trabajar en equipo y mantener el código ordenado.
+      </p>
       <div class="file-tree">
         <div class="file-item folder">📁 app/src/main/java/com/ferreteria/rodamientosyfierros/</div>
-        <div class="file-item">　📄 <strong>DatabaseHelper.java</strong> — SQLiteOpenHelper, DDL y CRUD completo</div>
-        <div class="file-item">　📄 <strong>MainActivity.java</strong> — Menú principal de navegación</div>
-        <div class="file-item">　📄 ClientesActivity.java</div>
-        <div class="file-item">　📄 ProductosActivity.java</div>
-        <div class="file-item">　📄 PedidosActivity.java</div>
-        <div class="file-item">　📄 FacturasActivity.java</div>
-        <div class="file-item folder" style="margin-top:6px">📁 app/src/main/res/layout/</div>
-        <div class="file-item">　📄 activity_main.xml · activity_clientes.xml · activity_productos.xml · activity_pedidos.xml · activity_facturas.xml</div>
+        <div class="file-item">　📄 <strong>DatabaseHelper.java</strong> — Crea la BD, define las tablas y contiene todo el CRUD</div>
+        <div class="file-item">　📄 <strong>MainActivity.java</strong> — Pantalla de inicio con los botones de navegación</div>
+        <div class="file-item">　📄 ClientesActivity.java — Formulario para gestionar clientes</div>
+        <div class="file-item">　📄 ProductosActivity.java — Formulario para gestionar productos</div>
+        <div class="file-item">　📄 PedidosActivity.java — Formulario para gestionar pedidos</div>
+        <div class="file-item">　📄 FacturasActivity.java — Formulario para gestionar facturas</div>
+        <div class="file-item folder" style="margin-top:8px">📁 app/src/main/res/layout/</div>
+        <div class="file-item">　📄 activity_main.xml — Diseño del menú principal</div>
+        <div class="file-item">　📄 activity_clientes.xml · activity_productos.xml · activity_pedidos.xml · activity_facturas.xml</div>
       </div>
 
-      <h3>DatabaseHelper.java — Base de datos SQLite en 3FN</h3>
-      <p>Extiende <code>SQLiteOpenHelper</code> y define las cuatro tablas con sus claves foráneas. Incluye CRUD completo para cada entidad.</p>
+      <h3>DatabaseHelper.java — El corazón de la base de datos</h3>
+      <p>
+        Esta clase es la más importante del proyecto. Extiende <code>SQLiteOpenHelper</code>,
+        una clase de Android que se encarga de crear el archivo <code>ferreteria.db</code> en el
+        dispositivo la primera vez que se abre la app, y de actualizarlo si en el futuro se cambia
+        la estructura de las tablas.
+      </p>
+      <p>
+        Aquí se definen las <strong>cuatro tablas</strong> del modelo normalizado en 3FN.
+        La instrucción <code>PRAGMA foreign_keys = ON</code> es fundamental: le indica a SQLite
+        que respete las claves foráneas, es decir, que no permita insertar un pedido con un cliente
+        o producto que no exista en sus respectivas tablas.
+      </p>
+
+      <div class="explain-box">
+        <strong>¿Por qué usar constantes para los nombres de columnas?</strong><br/>
+        Si el nombre de una columna cambia, solo se modifica en un lugar (la constante) y todo
+        el código que la usa se actualiza automáticamente. Evita errores de tipeo y hace el
+        código más fácil de mantener.
+      </div>
+
       <pre><code>public class DatabaseHelper extends SQLiteOpenHelper {
 
+    // Nombre y versión del archivo de base de datos en el dispositivo
     private static final String DATABASE_NAME    = "ferreteria.db";
     private static final int    DATABASE_VERSION = 1;
 
-    // Tabla CLIENTES
+    // ── Constantes de tabla CLIENTES ──────────────────────────────
     public static final String TABLE_CLIENTES    = "clientes";
-    public static final String COL_CLI_CEDULA    = "cedula";      // PK
+    public static final String COL_CLI_CEDULA    = "cedula";      // Clave primaria
     public static final String COL_CLI_NOMBRE    = "nombre";
     public static final String COL_CLI_DIRECCION = "direccion";
     public static final String COL_CLI_TELEFONO  = "telefono";
 
-    // Tabla PRODUCTO
+    // ── Constantes de tabla PRODUCTO ──────────────────────────────
     public static final String TABLE_PRODUCTO       = "producto";
-    public static final String COL_PRO_CODIGO       = "codigo";   // PK
+    public static final String COL_PRO_CODIGO       = "codigo";   // Clave primaria
     public static final String COL_PRO_DESCRIPCION  = "descripcion";
     public static final String COL_PRO_VALOR        = "valor";
 
-    // Tabla PEDIDO (cod_producto FK → producto, cedula_cliente FK → clientes)
+    // ── Constantes de tabla PEDIDO ────────────────────────────────
+    // cod_producto → FK a producto | cedula_cliente → FK a clientes
     public static final String TABLE_PEDIDO          = "pedido";
-    public static final String COL_PED_CODIGO        = "codigo";  // PK
+    public static final String COL_PED_CODIGO        = "codigo";
     public static final String COL_PED_DESCRIPCION   = "descripcion";
     public static final String COL_PED_FECHA         = "fecha";
     public static final String COL_PED_CANTIDAD      = "cantidad";
     public static final String COL_PED_COD_PRODUCTO  = "cod_producto";   // FK
     public static final String COL_PED_CED_CLIENTE   = "cedula_cliente"; // FK
 
-    // Tabla FACTURA (cedula_cliente FK → clientes)
+    // ── Constantes de tabla FACTURA ───────────────────────────────
+    // cedula_cliente → FK a clientes
     public static final String TABLE_FACTURA         = "factura";
-    public static final String COL_FAC_NUMERO        = "numero";  // PK
+    public static final String COL_FAC_NUMERO        = "numero";
     public static final String COL_FAC_FECHA         = "fecha";
     public static final String COL_FAC_TOTAL         = "total";
     public static final String COL_FAC_CED_CLIENTE   = "cedula_cliente"; // FK
 
-    // DDL — CREATE TABLE
+    // ── Sentencias SQL para crear las tablas (DDL) ────────────────
     private static final String CREATE_TABLE_CLIENTES =
         "CREATE TABLE clientes (cedula TEXT PRIMARY KEY NOT NULL, " +
         "nombre TEXT NOT NULL, direccion TEXT, telefono TEXT);";
@@ -428,8 +467,9 @@
         "CREATE TABLE pedido (codigo TEXT PRIMARY KEY NOT NULL, " +
         "descripcion TEXT, fecha TEXT NOT NULL, cantidad INTEGER NOT NULL, " +
         "cod_producto TEXT NOT NULL, cedula_cliente TEXT NOT NULL, " +
-        "FOREIGN KEY(cod_producto) REFERENCES producto(codigo), " +
-        "FOREIGN KEY(cedula_cliente) REFERENCES clientes(cedula));";
+        // Las FOREIGN KEY garantizan integridad referencial en SQLite
+        "FOREIGN KEY(cod_producto)    REFERENCES producto(codigo), " +
+        "FOREIGN KEY(cedula_cliente)  REFERENCES clientes(cedula));";
 
     private static final String CREATE_TABLE_FACTURA =
         "CREATE TABLE factura (numero TEXT PRIMARY KEY NOT NULL, " +
@@ -440,17 +480,20 @@
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
 
+    // onCreate se ejecuta UNA SOLA VEZ: cuando la app se instala por primera vez
     @Override
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL("PRAGMA foreign_keys = ON;");
+        db.execSQL("PRAGMA foreign_keys = ON;"); // Activar claves foráneas
         db.execSQL(CREATE_TABLE_CLIENTES);
         db.execSQL(CREATE_TABLE_PRODUCTO);
-        db.execSQL(CREATE_TABLE_PEDIDO);
-        db.execSQL(CREATE_TABLE_FACTURA);
+        db.execSQL(CREATE_TABLE_PEDIDO);   // Pedido va después de Producto y Clientes
+        db.execSQL(CREATE_TABLE_FACTURA);  // porque depende de ellas (FK)
     }
 
+    // onUpgrade se ejecuta si se sube DATABASE_VERSION (cambio de esquema)
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        // Se eliminan primero las tablas con FK para evitar errores de integridad
         db.execSQL("DROP TABLE IF EXISTS factura");
         db.execSQL("DROP TABLE IF EXISTS pedido");
         db.execSQL("DROP TABLE IF EXISTS producto");
@@ -458,14 +501,18 @@
         onCreate(db);
     }
 
-    // CRUD — CLIENTES
+    // ── CRUD para CLIENTES ────────────────────────────────────────
+    // Cada operación abre la BD, realiza la acción y la cierra
+
     public boolean insertarCliente(String cedula, String nombre,
                                    String direccion, String telefono) {
         SQLiteDatabase db = this.getWritableDatabase();
-        ContentValues cv = new ContentValues();
-        cv.put("cedula", cedula); cv.put("nombre", nombre);
-        cv.put("direccion", direccion); cv.put("telefono", telefono);
-        long result = db.insert("clientes", null, cv);
+        ContentValues cv = new ContentValues(); // Equivale a un mapa clave-valor
+        cv.put("cedula", cedula);
+        cv.put("nombre", nombre);
+        cv.put("direccion", direccion);
+        cv.put("telefono", telefono);
+        long result = db.insert("clientes", null, cv); // Retorna -1 si falla
         db.close();
         return result != -1;
     }
@@ -474,11 +521,13 @@
                                      String direccion, String telefono) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
-        cv.put("nombre", nombre); cv.put("direccion", direccion);
+        cv.put("nombre", nombre);
+        cv.put("direccion", direccion);
         cv.put("telefono", telefono);
+        // Solo actualiza el registro cuya cédula coincida (WHERE cedula = ?)
         int rows = db.update("clientes", cv, "cedula=?", new String[]{cedula});
         db.close();
-        return rows > 0;
+        return rows > 0; // true si se modificó al menos una fila
     }
 
     public boolean eliminarCliente(String cedula) {
@@ -488,75 +537,125 @@
         return rows > 0;
     }
 
+    // Retorna todos los clientes en un Cursor (puntero a los resultados)
     public Cursor obtenerTodosClientes() {
         return this.getReadableDatabase().rawQuery("SELECT * FROM clientes", null);
     }
 
-    // CRUD — PRODUCTO, PEDIDO, FACTURA (misma estructura)
-    public boolean insertarProducto(String codigo, String descripcion, double valor) { ... }
-    public boolean insertarPedido(String codigo, String desc, String fecha,
-                                  int cantidad, String codProd, String cedCli) { ... }
-    public boolean insertarFactura(String numero, String fecha,
-                                   double total, String cedulaCliente) { ... }
+    // Los módulos de Producto, Pedido y Factura siguen exactamente
+    // la misma estructura de métodos CRUD mostrada arriba.
 }</code></pre>
 
-      <h3>MainActivity.java — Navegación principal</h3>
+      <h3>MainActivity.java — Pantalla de inicio y navegación</h3>
+      <p>
+        La pantalla principal es simple: cuatro botones que llevan al usuario a cada módulo.
+        En Android, moverse entre pantallas se hace con un objeto llamado <code>Intent</code>,
+        que le indica al sistema qué <em>Activity</em> debe abrir a continuación.
+        Se usa una expresión lambda (<code>v -&gt;</code>) para escribir el listener de cada
+        botón de forma más corta y legible.
+      </p>
+
       <pre><code>public class MainActivity extends AppCompatActivity {
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_main); // Carga el diseño XML
 
+        // Se obtiene referencia a cada botón por su ID definido en el XML
         Button btnClientes  = findViewById(R.id.btnClientes);
         Button btnProductos = findViewById(R.id.btnProductos);
         Button btnPedidos   = findViewById(R.id.btnPedidos);
         Button btnFacturas  = findViewById(R.id.btnFacturas);
 
+        // Al tocar un botón, se crea un Intent para abrir la Activity correspondiente
         btnClientes.setOnClickListener(v ->
             startActivity(new Intent(this, ClientesActivity.class)));
+
         btnProductos.setOnClickListener(v ->
             startActivity(new Intent(this, ProductosActivity.class)));
+
         btnPedidos.setOnClickListener(v ->
             startActivity(new Intent(this, PedidosActivity.class)));
+
         btnFacturas.setOnClickListener(v ->
             startActivity(new Intent(this, FacturasActivity.class)));
     }
 }</code></pre>
 
-      <h3>activity_main.xml — Layout del menú principal</h3>
+      <h3>activity_main.xml — Diseño visual del menú</h3>
+      <p>
+        Los archivos XML definen cómo se ve la pantalla: qué elementos hay, dónde están ubicados
+        y cómo están estilizados. En este caso se usa un <code>LinearLayout</code> vertical que
+        apila los elementos uno debajo del otro. El fondo oscuro (<code>#1A1A2E</code>) y el
+        botón de Facturas en rojo (<code>#E94560</code>) le dan identidad visual a la app.
+      </p>
+      <p>
+        El atributo <code>android:id</code> es clave: es el puente entre el diseño XML y el
+        código Java. Sin él, <code>findViewById()</code> no podría encontrar el botón.
+      </p>
+
       <pre><code>&lt;LinearLayout
     android:orientation="vertical"
     android:gravity="center"
     android:padding="32dp"
-    android:background="#1A1A2E"&gt;
+    android:background="#1A1A2E"&gt;   &lt;!-- Fondo azul oscuro --&gt;
 
-    &lt;TextView android:text="Ferretería"
+    &lt;!-- Subtítulo decorativo en rojo --&gt;
+    &lt;TextView
+        android:text="Ferretería"
         android:textColor="#E94560"
         android:textSize="14sp"
-        android:textAllCaps="true" /&gt;
+        android:textAllCaps="true"
+        android:letterSpacing="0.3" /&gt;
 
-    &lt;TextView android:text="Rodamientos y Fierros"
+    &lt;!-- Nombre principal de la app --&gt;
+    &lt;TextView
+        android:text="Rodamientos y Fierros"
         android:textColor="#FFFFFF"
         android:textSize="22sp"
-        android:textStyle="bold" /&gt;
+        android:textStyle="bold"
+        android:layout_marginBottom="40dp" /&gt;
 
+    &lt;!-- Botones de navegación (el ID conecta con MainActivity.java) --&gt;
     &lt;Button android:id="@+id/btnClientes"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
         android:text="Clientes"
-        android:backgroundTint="#16213E" /&gt;
+        android:backgroundTint="#16213E"
+        android:layout_marginBottom="16dp" /&gt;
 
     &lt;Button android:id="@+id/btnProductos"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
         android:text="Productos"
-        android:backgroundTint="#16213E" /&gt;
+        android:backgroundTint="#16213E"
+        android:layout_marginBottom="16dp" /&gt;
 
     &lt;Button android:id="@+id/btnPedidos"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
         android:text="Pedidos"
-        android:backgroundTint="#16213E" /&gt;
+        android:backgroundTint="#16213E"
+        android:layout_marginBottom="16dp" /&gt;
 
+    &lt;!-- Facturas resaltado en rojo para diferenciarlo --&gt;
     &lt;Button android:id="@+id/btnFacturas"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
         android:text="Facturas"
         android:backgroundTint="#E94560" /&gt;
 
 &lt;/LinearLayout&gt;</code></pre>
+
+      <div class="explain-box green">
+        <strong>Conclusión del proyecto:</strong> La aplicación demuestra cómo el modelo
+        entidad-relación diseñado en papel se convierte en código real. Cada entidad del
+        diagrama (Cliente, Producto, Pedido, Factura) se convierte en una tabla SQLite,
+        cada atributo en una columna, y cada relación en una clave foránea. El resultado
+        es una app funcional que gestiona información de una ferretería directamente
+        desde el dispositivo móvil, sin necesidad de conexión a internet.
+      </div>
     </article>
 
     <!-- REFLEXIÓN -->
