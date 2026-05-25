@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Portafolio – Programación de Dispositivos Móviles</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="header-logo">📱</div>
+      <div>
+        <h1>Blog Portafolio</h1>
+        <p class="header-sub">Programación de Dispositivos Móviles · Unidad 3</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#sqlite">SQLite</a>
+      <a href="#android-studio">Android Studio</a>
+      <a href="#gestion-bd">Gestión BD</a>
+      <a href="#modelo-er">Modelo ER</a>
+      <a href="#normalizacion">Normalización</a>
+      <a href="#reflexion">Reflexión</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-tag">Portafolio de evidencias</p>
+      <h2>Conexión y Diseño de Bases de Datos</h2>
+      <p class="hero-desc">Ferreterías Rodamientos y Fierros · Institución Universitaria Pascual Bravo</p>
+      <div class="hero-meta">
+        <span>👤 Juan Martínez</span>
+        <span>📅 2025</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- ENTRADA 1: SQLite -->
+    <article class="card" id="sqlite">
+      <div class="card-tag">Entrada 1</div>
+      <h2>Ventajas de SQLite para dispositivos móviles</h2>
+      <p class="card-date">Unidad 3 – Bases de datos móviles</p>
+      <p>
+        SQLite es el motor de bases de datos más utilizado en el desarrollo de aplicaciones móviles.
+        A diferencia de los sistemas de gestión de bases de datos convencionales, SQLite no requiere
+        un servidor independiente, lo que lo hace ideal para entornos con recursos limitados como los
+        smartphones. A continuación se argumentan tres ventajas clave que ofrece SQLite en el proceso
+        de implementar bases de datos para dispositivos móviles.
+      </p>
+
+      <div class="advantage-grid">
+        <div class="advantage-card">
+          <div class="advantage-num">01</div>
+          <h3>Ligereza y bajo consumo de recursos</h3>
+          <p>
+            SQLite ocupa apenas unos cientos de kilobytes y no demanda procesos en segundo plano
+            ni gestión de memoria adicional. En un dispositivo móvil, donde la RAM y el almacenamiento
+            son limitados, esto se traduce en aplicaciones más ágiles y con menor consumo de batería.
+            La biblioteca completa puede compilarse en menos de 600 KB, lo que permite integrarla
+            directamente dentro del APK sin dependencias externas.
+          </p>
+        </div>
+        <div class="advantage-card">
+          <div class="advantage-num">02</div>
+          <h3>Funcionamiento sin conexión a internet</h3>
+          <p>
+            Al almacenar los datos directamente en el dispositivo en un archivo <code>.db</code>,
+            SQLite permite que la aplicación funcione completamente offline. Para una ferretería
+            como Rodamientos y Fierros, esto significa que el personal puede consultar inventario,
+            registrar pedidos y emitir facturas aunque no haya señal de red disponible. La
+            sincronización con un servidor remoto puede realizarse posteriormente cuando se
+            restablezca la conexión.
+          </p>
+        </div>
+        <div class="advantage-card">
+          <div class="advantage-num">03</div>
+          <h3>Integración nativa con Android</h3>
+          <p>
+            Android incluye SQLite de forma nativa en su SDK, por lo que no es necesario instalar
+            ningún componente adicional. A través de la clase <code>SQLiteOpenHelper</code> y,
+            más recientemente, mediante la librería <strong>Room</strong> de Android Jetpack,
+            los desarrolladores pueden crear, migrar y consultar la base de datos con una API
+            sólida y bien documentada. Esto reduce significativamente el tiempo de desarrollo
+            y facilita el mantenimiento a largo plazo.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ENTRADA 2: Android Studio -->
+    <article class="card" id="android-studio">
+      <div class="card-tag">Entrada 2</div>
+      <h2>Ventajas de Android Studio en la implementación de bases de datos móviles</h2>
+      <p class="card-date">Unidad 3 – Bases de datos móviles</p>
+      <p>
+        Android Studio es el entorno de desarrollo integrado (IDE) oficial de Google para crear
+        aplicaciones Android. Su ecosistema de herramientas facilita enormemente el trabajo con
+        bases de datos locales basadas en SQLite. A continuación se presentan tres ventajas que
+        ofrece Android Studio en el proceso de implementar bases de datos para dispositivos móviles.
+      </p>
+
+      <div class="advantage-grid">
+        <div class="advantage-card blue">
+          <div class="advantage-num">01</div>
+          <h3>Database Inspector integrado</h3>
+          <p>
+            Android Studio cuenta con una herramienta visual llamada <strong>Database Inspector</strong>
+            que permite inspeccionar, consultar y modificar la base de datos SQLite de la aplicación
+            en tiempo real, mientras el emulador o el dispositivo físico está en ejecución. Esto
+            elimina la necesidad de herramientas externas y acelera el proceso de depuración, ya que
+            el desarrollador puede verificar directamente que los datos se insertan, actualizan y
+            eliminan de forma correcta.
+          </p>
+        </div>
+        <div class="advantage-card blue">
+          <div class="advantage-num">02</div>
+          <h3>Soporte completo para Room y LiveData</h3>
+          <p>
+            Android Studio está optimizado para trabajar con <strong>Room</strong>, la capa de
+            abstracción sobre SQLite recomendada por Google. Ofrece completado de código para
+            anotaciones como <code>@Entity</code>, <code>@Dao</code> y <code>@Database</code>,
+            detección de errores SQL en tiempo de compilación, y generación automática del código
+            de acceso a datos. Combinado con <strong>LiveData</strong> y <strong>ViewModel</strong>,
+            permite construir aplicaciones reactivas donde la interfaz se actualiza automáticamente
+            ante cambios en la base de datos.
+          </p>
+        </div>
+        <div class="advantage-card blue">
+          <div class="advantage-num">03</div>
+          <h3>Emulador con soporte de base de datos</h3>
+          <p>
+            El emulador integrado de Android Studio replica fielmente el entorno de un dispositivo
+            real, incluyendo el sistema de archivos donde SQLite almacena sus archivos. Esto permite
+            probar escenarios completos como migraciones de esquema, consultas complejas y
+            condiciones de concurrencia sin necesidad de un dispositivo físico. El <strong>Device
+            File Explorer</strong> además permite exportar el archivo <code>.db</code> para
+            analizarlo con herramientas externas como DB Browser for SQLite.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ENTRADA 3: Gestión de información -->
+    <article class="card" id="gestion-bd">
+      <div class="card-tag">Entrada 3</div>
+      <h2>Gestión de información por medio de bases de datos en dispositivos móviles</h2>
+      <p class="card-date">Unidad 3 – Bases de datos móviles</p>
+      <p>
+        Los dispositivos móviles han transformado la forma en que las personas y las organizaciones
+        gestionan su información. Una base de datos bien diseñada es el núcleo de cualquier
+        aplicación que necesite almacenar, consultar y mantener datos de manera confiable. En el
+        contexto de la ferretería <strong>Rodamientos y Fierros</strong>, una aplicación Android
+        con SQLite permite gestionar clientes, pedidos, productos y facturas desde cualquier lugar,
+        en cualquier momento.
+      </p>
+
+      <h3>¿Por qué son importantes las bases de datos en los dispositivos móviles?</h3>
+
+      <div class="info-blocks">
+        <div class="info-block">
+          <h4>🗂️ Organización y consistencia de datos</h4>
+          <p>
+            Sin una base de datos estructurada, los datos se dispersan en archivos de texto o
+            preferencias compartidas, lo que dificulta su consulta y genera inconsistencias.
+            Una base de datos relacional garantiza que cada dato tiene un lugar definido y que
+            las relaciones entre entidades —como la relación entre un <em>Pedido</em> y su
+            <em>Factura</em>— se mantienen íntegras mediante claves foráneas y restricciones
+            de integridad referencial.
+          </p>
+        </div>
+        <div class="info-block">
+          <h4>⚡ Consultas eficientes sobre grandes volúmenes</h4>
+          <p>
+            Las bases de datos relacionales permiten filtrar, ordenar y agregar información
+            mediante SQL de manera mucho más eficiente que recorrer listas o archivos.
+            Para una ferretería con cientos de productos y miles de pedidos acumulados,
+            ejecutar una consulta como <em>"todos los pedidos del cliente X en el último mes"</em>
+            tarda milisegundos gracias a los índices, mientras que buscar en un archivo plano
+            escalaría linealmente con el tamaño de los datos.
+          </p>
+        </div>
+        <div class="info-block">
+          <h4>🔒 Seguridad e integridad de la información</h4>
+          <p>
+            Las bases de datos ofrecen mecanismos de transacciones (ACID) que garantizan que
+            una operación se completa totalmente o no se realiza en absoluto. Si el proceso
+            de generar una factura falla a mitad de camino, la transacción se revierte y los
+            datos quedan en un estado consistente. Adicionalmente, SQLite puede cifrarse con
+            extensiones como SQLCipher para proteger información sensible como datos de clientes
+            y precios, cumpliendo con requisitos de privacidad y protección de datos.
+          </p>
+        </div>
+      </div>
+
+      <p>
+        En resumen, gestionar la información a través de bases de datos en dispositivos móviles
+        no es solo una buena práctica técnica, sino una necesidad para cualquier aplicación que
+        aspire a ser confiable, escalable y segura en entornos reales de negocio.
+      </p>
+    </article>
+
+    <!-- ENTRADA 4: Modelo ER -->
+    <article class="card" id="modelo-er">
+      <div class="card-tag">Proyecto – Unidad 3</div>
+      <h2>Modelo Entidad-Relación · Ferretería Rodamientos y Fierros</h2>
+      <p class="card-date">Diseño de la base de datos del proyecto</p>
+      <p>
+        A partir del enunciado de la ferretería Rodamientos y Fierros se identificaron cuatro
+        entidades principales: <strong>Cliente</strong>, <strong>Pedido</strong>,
+        <strong>Producto</strong> y <strong>Factura</strong>. La relación N:M entre Pedido y
+        Producto se resuelve mediante la entidad intermedia <strong>Pedido_Producto</strong>.
+      </p>
+
+      <h3>Relaciones identificadas</h3>
+      <div class="relation-list">
+        <div class="relation-item">
+          <span class="relation-badge">1:N</span>
+          <div>
+            <strong>CLIENTE → PEDIDO</strong>
+            <p>Un cliente realiza muchos pedidos. La FK <code>codigo_cliente</code> vive en PEDIDO.</p>
+          </div>
+        </div>
+        <div class="relation-item">
+          <span class="relation-badge">1:1</span>
+          <div>
+            <strong>PEDIDO → FACTURA</strong>
+            <p>Cada pedido genera exactamente una factura. La FK <code>codigo_pedido</code> vive en FACTURA.</p>
+          </div>
+        </div>
+        <div class="relation-item">
+          <span class="relation-badge">N:M</span>
+          <div>
+            <strong>PEDIDO ↔ PRODUCTO</strong>
+            <p>Un pedido incluye varios productos y un producto aparece en varios pedidos. Se resuelve con PEDIDO_PRODUCTO que agrega el atributo <code>cantidad</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Entidades del modelo</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Entidad</th>
+              <th>Clave primaria</th>
+              <th>Atributos principales</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CLIENTE</strong></td>
+              <td><code>codigo_cliente</code></td>
+              <td>nombre, dirección, teléfono</td>
+            </tr>
+            <tr>
+              <td><strong>PEDIDO</strong></td>
+              <td><code>codigo_pedido</code></td>
+              <td>fecha, FK codigo_cliente</td>
+            </tr>
+            <tr>
+              <td><strong>PRODUCTO</strong></td>
+              <td><code>codigo_producto</code></td>
+              <td>fabricante, valor</td>
+            </tr>
+            <tr>
+              <td><strong>FACTURA</strong></td>
+              <td><code>codigo_factura</code></td>
+              <td>fecha_factura, valor_factura, FK codigo_pedido</td>
+            </tr>
+            <tr>
+              <td><strong>PEDIDO_PRODUCTO</strong></td>
+              <td><code>codigo_pedido + codigo_producto</code></td>
+              <td>cantidad</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- ENTRADA 5: Normalización -->
+    <article class="card" id="normalizacion">
+      <div class="card-tag">Proyecto – Unidad 3</div>
+      <h2>Normalización hasta la Tercera Forma Normal (3FN)</h2>
+      <p class="card-date">Diseño de la base de datos del proyecto</p>
+      <p>
+        La normalización es el proceso de organizar los atributos de una base de datos para reducir
+        redundancia y evitar anomalías de inserción, actualización y eliminación. Se aplica en tres
+        formas normales sucesivas.
+      </p>
+
+      <div class="normalization-steps">
+
+        <div class="norm-step">
+          <div class="norm-header">
+            <span class="norm-badge">1FN</span>
+            <h3>Primera Forma Normal</h3>
+          </div>
+          <p><strong>Regla:</strong> todos los atributos deben ser atómicos (un solo valor por celda)
+          y no puede haber grupos repetitivos dentro de la misma tabla.</p>
+          <div class="norm-change">
+            <h4>¿Qué cambió?</h4>
+            <ul>
+              <li>Se eliminaron las columnas repetitivas <code>producto_1</code>, <code>producto_2</code>…</li>
+              <li>Se creó la tabla <strong>PEDIDO_PRODUCTO</strong> para resolver la repetición.</li>
+              <li>Cada celda contiene un único valor y cada fila tiene clave primaria definida.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="norm-step">
+          <div class="norm-header">
+            <span class="norm-badge">2FN</span>
+            <h3>Segunda Forma Normal</h3>
+          </div>
+          <p><strong>Regla:</strong> la tabla debe estar en 1FN y cada atributo no-clave debe depender
+          de la clave primaria completa, no solo de una parte de ella.</p>
+          <div class="norm-change">
+            <h4>¿Qué cambió?</h4>
+            <ul>
+              <li><strong>PRODUCTO</strong> se extrajo como tabla propia: <code>fabricante</code> y <code>valor</code>
+              dependen solo de <code>codigo_producto</code>, no del pedido.</li>
+              <li><strong>PEDIDO_PRODUCTO</strong> resuelve el N:M: <code>cantidad</code> depende de la clave
+              compuesta completa (<code>codigo_pedido</code> + <code>codigo_producto</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="norm-step">
+          <div class="norm-header">
+            <span class="norm-badge">3FN</span>
+            <h3>Tercera Forma Normal</h3>
+          </div>
+          <p><strong>Regla:</strong> la tabla debe estar en 2FN y ningún atributo no-clave debe
+          depender transitivamente de otro atributo no-clave.</p>
+          <div class="norm-change">
+            <h4>¿Qué cambió?</h4>
+            <ul>
+              <li><strong>CLIENTE</strong> se extrajo de PEDIDO: <code>nombre</code>, <code>dirección</code>
+              y <code>teléfono</code> dependían transitivamente del cliente, no del pedido.</li>
+              <li><strong>FACTURA</strong> se extrajo de PEDIDO: <code>fecha_factura</code> y
+              <code>valor_factura</code> dependían de <code>codigo_factura</code>, no de <code>codigo_pedido</code>.</li>
+              <li>Cada atributo depende única y directamente de la PK de su tabla. Cero dependencias transitivas.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- REFLEXIÓN -->
+    <article class="card reflexion" id="reflexion">
+      <div class="card-tag">Reflexión final</div>
+      <h2>Reflexión sobre el portafolio de la Unidad 3</h2>
+      <p class="card-date">Programación de Dispositivos Móviles · 2025</p>
+
+      <blockquote>
+        Esta práctica fue un ejercicio útil para entender que diseñar una base de datos no es solo
+        crear tablas, sino pensar en cómo los datos se relacionan y cómo evitar que se corrompan
+        con el tiempo. El proceso de normalización, aunque parece técnico, tiene una lógica clara:
+        cada dato debe vivir en un solo lugar.
+      </blockquote>
+
+      <p>
+        El mayor aprendizaje fue ver concretamente qué pasa si no se normaliza: duplicar el nombre
+        de un cliente en cien pedidos significa que un simple cambio de dirección puede generar
+        inconsistencias en toda la base de datos. La 3FN elimina ese problema de raíz.
+      </p>
+
+      <p>
+        Trabajar con SQLite y Android Studio me permitió conectar la teoría con la práctica: el
+        modelo ER que se diseña sobre papel se convierte en clases anotadas con <code>@Entity</code>,
+        las relaciones en <code>@ForeignKey</code> y las consultas en métodos de un <code>@Dao</code>.
+        Esta coherencia entre diseño e implementación es una de las fortalezas más valiosas del
+        ecosistema de Android para el desarrollo de aplicaciones con bases de datos locales.
+      </p>
+
+      <p>
+        Como mejora para futuras actividades, propongo incluir un caso con más entidades
+        interconectadas, así como ejercicios de migración de esquema, para enfrentar escenarios
+        más cercanos a los que se encuentran en proyectos reales.
+      </p>
+
+      <div class="student-card">
+        <div>
+          <strong>Juan Martínez</strong><br/>
+          Programación de Dispositivos Móviles<br/>
+          Institución Universitaria Pascual Bravo · 2025
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    <p>Blog Portafolio · Programación de Dispositivos Móviles · Unidad 3</p>
+    <p>Institución Universitaria Pascual Bravo · Juan Martínez · 2025</p>
+  </footer>
+
+</body>
+</html>
